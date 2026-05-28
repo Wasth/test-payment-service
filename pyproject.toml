@@ -1,0 +1,33 @@
+[project]
+name = "payment-service"
+version = "0.1.0"
+description = "Asynchronous payment processing service"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.30.0",
+    "fastapi>=0.136.3",
+    "faststream[rabbit]>=0.6.7",
+    "greenlet>=3.5.1",
+    "httpx>=0.28.1",
+    "psycopg[binary]>=3.3.4",
+    "pydantic-settings>=2.14.1",
+    "sqlalchemy>=2.0.50",
+    "uvicorn[standard]>=0.48.0",
+]
+
+[project.scripts]
+payment-service = "payment_service:main"
+payment-consumer = "payment_service.workers.consumer:main"
+payment-outbox-publisher = "payment_service.workers.outbox_publisher:main"
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+]
